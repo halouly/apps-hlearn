@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Analytics Quiz | HLearn</title>
+<meta name="claude:search" content="A statistics and probability quiz by HLearn with 128 questions in 16 topics. People pick a topic or take ten mixed questions, answer one at a time, and see an explanation after each. Midnight blue with turquoise accents and flowing ribbon artwork.">
+<meta name="description" content="Test your statistics and probability with 128 free questions in 16 topics. Every answer is explained.">
+<meta property="og:title" content="Data Analytics Quiz | HLearn">
+<meta property="og:description" content="128 free statistics and probability questions, every answer explained.">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/raleway@5/index.css">
+<style>
+:root{--night:#0a022b;--blue:#3a60f1;--turq:#00ffe1;--ink:#120b34;--soft:#5a5675;--line:#dfe0ee;--ok:#0b6b4a;--no:#b3261e;
+  --serif:"Lora Variable",Lora,Georgia,serif;--sans:"Raleway Variable",Raleway,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{color-scheme:light}
+body{min-height:100svh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:500 1.0625rem/1.6 var(--sans);font-feature-settings:"lnum"}
+main{flex:1}a{color:inherit}ul,ol{list-style:none;padding:0}img{display:block}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:clamp(1.25rem,5vw,3.5rem)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+.btn{text-align:center;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.5rem 1.875rem;border:0;border-radius:99px;background:var(--turq);color:var(--night);font-weight:700;text-decoration:none}
+.btn:hover{background:#9bfff3}.btn.solid{background:var(--ink);color:#fff}.btn.solid:hover{background:var(--blue)}
+.btn.line{background:none;box-shadow:inset 0 0 0 1.5px #b9bad0;color:var(--ink)}.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.dark{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:#fff}
+.dark :focus-visible{outline-color:var(--turq)}
+.art{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:right center;-webkit-mask-image:linear-gradient(90deg,#0003 22%,#000 68%);mask-image:linear-gradient(90deg,#0003 22%,#000 68%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.125rem}
+.top img{height:60px;width:auto}
+.top>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:.3em}
+.hero h1{font-size:clamp(2.5rem,6vw,4.75rem);margin-top:clamp(2.5rem,6vw,5rem)}
+.hero p{max-width:32em;margin:1.25rem 0 2rem;font-size:1.1875rem;color:#cfd0ea}
+.hero .wrap:last-child{padding-bottom:clamp(3rem,7vw,6rem)}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem clamp(2rem,5vw,4.5rem);padding-block:clamp(3rem,7vw,5.5rem)}
+.tracks header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.125rem}
+.tracks h2{font-size:clamp(1.875rem,3.4vw,2.5rem)}
+.tracks header span{color:var(--soft);white-space:nowrap}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem 1.25rem;align-items:center;min-height:72px;padding:.875rem 0;border-top:1px solid var(--line);text-decoration:none}
+li:last-child>.topic{border-bottom:1px solid var(--line)}
+.topic b{font-weight:600;font-size:1.0938rem;line-height:1.35}
+.topic:hover b{color:var(--blue);text-decoration:underline;text-underline-offset:.25em}
+.topic span{font-weight:700;color:#2f4fd6;white-space:nowrap}
+.topic span.done{color:var(--ok)}
+.reset{background:none;border:0;min-height:44px;padding:0;color:var(--soft);text-decoration:underline;text-underline-offset:.3em}
+.end .wrap{padding-block:clamp(3rem,6vw,5rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 3rem}
+.end h2{font-size:clamp(1.75rem,3vw,2.5rem)}.end p{color:#cfd0ea;margin-top:.5rem;max-width:34em}
+
+.play{max-width:820px;padding-block:clamp(2rem,5vw,3.75rem) 4rem}
+.where{display:flex;justify-content:space-between;gap:1rem;color:var(--soft);font-weight:600}
+.bar{display:flex;gap:6px;margin:.875rem 0 clamp(1.75rem,4vw,2.75rem)}
+.bar i{flex:1;height:6px;border-radius:9px;background:#e4e5f1}.bar i.now{background:var(--ink)}.bar i.ok{background:#25a67a}.bar i.no{background:#d9665f}
+.play h1{font-size:clamp(1.5rem,3.2vw,2.125rem);line-height:1.3;letter-spacing:-.01em}
+.play h1:focus{outline:none}
+.tbl{overflow-x:auto;margin-top:1.5rem}
+table{border-collapse:collapse;font-size:1rem}
+th,td{padding:.5rem .875rem;border:1px solid var(--line);text-align:center;white-space:nowrap}
+tr>:first-child{text-align:left;font-weight:700;background:#f4f5fd}
+.opts{display:grid;gap:.75rem;margin-top:1.75rem}
+.opts button{display:flex;gap:1rem;align-items:center;justify-content:space-between;min-height:60px;padding:.875rem 1.25rem;text-align:left;font-size:1.0938rem;line-height:1.4;background:#fff;border:1.5px solid #c9cbdf;border-radius:14px}
+.opts button:not(:disabled):hover{border-color:var(--blue);background:#f6f8ff}
+.opts button:disabled{cursor:default;color:var(--soft);border-color:var(--line)}
+.opts .ok{border-color:var(--ok)!important;background:#e8f6f0;color:var(--ink)!important;font-weight:600}
+.opts .no{border-color:var(--no)!important;background:#fcedec;color:var(--ink)!important}
+.opts small{flex:none;font-size:.9375rem;font-weight:700}
+.why{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.why h2{font-size:1.375rem;margin-bottom:.375rem}
+.why p{font-size:1.0938rem;margin-bottom:1.5rem;max-width:42em;text-wrap:pretty}
+.score{font-size:clamp(2.5rem,7vw,4.25rem)!important;line-height:1.1!important}
+.sum{font-size:1.1875rem;color:var(--soft);margin:1rem 0 2rem}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem}
+.miss{margin-top:3rem}.miss h2{font-size:1.625rem;margin-bottom:.75rem}
+.miss li{padding:1.25rem 0;border-top:1px solid var(--line)}
+.miss b{display:block;font-weight:600}.miss p{margin-top:.375rem;color:var(--soft)}.miss p strong{color:var(--ok)}
+@media(max-width:820px){.tracks{grid-template-columns:minmax(0,1fr)}.art{opacity:.45}}
+@media(max-width:520px){.acts .btn,.why .btn,.hero .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="dark hero" id="hero"><img class="art" src="images/wave.webp" width="2400" height="1350" alt="">
+  <div class="wrap top"><a href="https://www.hlearn.ca"><img src="images/hlearn-logo-light.png" width="400" height="240" alt="HLearn"></a><a href="https://apps.hlearn.ca">All apps</a></div>
+  <div class="wrap" id="pitch"><h1>Data Analytics Quiz</h1><p>Test your statistics and probability. Every answer comes with an explanation, so you learn as you go.</p><a class="btn" href="#mixed">Try 10 mixed questions</a></div>
+</div>
+<main id="main"></main>
+<div class="dark end" id="end"><img class="art" src="images/wave.webp" width="2400" height="1350" alt="" loading="lazy"><div class="wrap"><div><h2>Put your data to work with AI</h2><p>HLearn’s live, no-code workshops teach professionals to use AI in their own work.</p></div><a class="btn" href="https://www.hlearn.ca/workshops">See the workshops</a></div></div>
+<noscript><p style="padding:2rem">Turn on JavaScript to take the quiz.</p></noscript>
+<script src="questions.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+const link = (cls, text, href) => { const a = el("a", cls, text); a.href = href; return a; };
+const button = (cls, text, fn) => { const b = el("button", cls, text); b.type = "button"; b.onclick = fn; return b; };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const TOPICS = QUIZ.flatMap(t => t.topics.map((s, i) => ({ id: t.id + "-" + (i + 1), track: t.name, name: s.name, qs: s.qs })));
+let best = {};
+try { best = JSON.parse(localStorage.getItem("hlearn-quiz")) || {}; } catch {}
+const save = () => { try { localStorage.setItem("hlearn-quiz", JSON.stringify(best)); } catch {} };
+let round = null;
+
+function home(){
+  document.title = "Data Analytics Quiz | HLearn";
+  $("pitch").hidden = false; $("end").hidden = false;
+  const tracks = QUIZ.map(t => {
+    const list = TOPICS.filter(x => x.track === t.name), done = list.filter(x => x.id in best).length;
+    return el("section", "", el("header", "", el("h2", "", t.name), el("span", "", done ? done + " of " + list.length + " topics done" : list.length + " topics")),
+      el("ul", "", ...list.map(x => { const a = link("topic", "", "#" + x.id), b = best[x.id];
+        a.append(el("b", "", x.name), el("span", b === x.qs.length ? "done" : "", b === undefined ? "Start" : b + " of " + x.qs.length)); return el("li", "", a); })));
+  });
+  const box = el("div", "wrap", el("div", "tracks", ...tracks));
+  if (Object.keys(best).length) { const r = button("reset", "Clear my scores", () => { best = {}; save(); home(); }); r.style.marginBottom = "3rem"; box.append(r); }
+  $("main").replaceChildren(box);
+}
+function start(id, qs, label){
+  $("pitch").hidden = true; $("end").hidden = true;
+  round = { id, label, at: 0, marks: [], qs: shuffle(qs).map(q => ({ ...q, order: shuffle(q.o.map((_, i) => i)) })) };
+  document.title = label + " | Data Analytics Quiz"; ask();
+}
+function bar(){ const b = el("div", "bar", ...round.qs.map((_, i) => el("i", i in round.marks ? (round.marks[i] ? "ok" : "no") : i === round.at ? "now" : ""))); b.setAttribute("aria-hidden", "true"); return b; }
+function ask(){
+  const q = round.qs[round.at], h = el("h1", "", q.p); h.tabIndex = -1;
+  const box = el("div", "wrap play", el("div", "where", el("span", "", round.label), el("span", "", (round.at + 1) + " of " + round.qs.length)), bar(), h);
+  if (q.d) box.append(el("div", "tbl", el("table", "", ...q.d.map(r => el("tr", "", ...r.map((c, i) => el(i ? "td" : "th", "", c)))))));
+  const opts = el("div", "opts", ...q.order.map(i => { const b = button("", "", () => answer(i)); b.append(el("span", "", q.o[i])); b.dataset.i = i; return b; }));
+  const why = el("div", ""); why.id = "why"; why.setAttribute("aria-live", "polite");
+  box.append(opts, why); $("main").replaceChildren(box); scrollTo(0, 0); h.focus({ preventScroll: true });
+}
+function answer(i){
+  const q = round.qs[round.at], right = i === q.a; if (round.at in round.marks) return;
+  round.marks[round.at] = right;
+  document.querySelectorAll(".opts button").forEach(b => { const k = +b.dataset.i; b.disabled = true;
+    if (k === q.a) { b.className = "ok"; b.append(el("small", "", "Correct")); } else if (k === i) { b.className = "no"; b.append(el("small", "", "Your answer")); } });
+  document.querySelector(".bar").replaceWith(bar());
+  const last = round.at === round.qs.length - 1;
+  const next = button("btn solid", last ? "See my score" : "Next question", () => { round.at++; last ? result() : ask(); });
+  $("why").className = "why"; $("why").replaceChildren(el("h2", "", right ? "That’s right" : "Not quite"), el("p", "", q.e), next);
+  next.focus({ preventScroll: true }); next.scrollIntoView({ block: "nearest" });
+}
+function result(){
+  const n = round.qs.length, s = round.marks.filter(Boolean).length, missed = round.qs.filter((_, i) => !round.marks[i]);
+  if (round.id in TOPIC_AT && !(best[round.id] >= s)) { best[round.id] = s; save(); }
+  const h = el("h1", "score", s + " out of " + n); h.tabIndex = -1;
+  const acts = el("div", "acts"), nx = TOPICS[TOPIC_AT[round.id] + 1];
+  if (missed.length) acts.append(button("btn solid", "Retry the " + (missed.length === 1 ? "one" : missed.length) + " you missed", () => start("retry", missed, round.label)));
+  if (round.id === "mixed") acts.append(button("btn " + (missed.length ? "line" : "solid"), "Try 10 more", mixed));
+  else if (nx) acts.append(link("btn " + (missed.length ? "line" : "solid"), "Next: " + nx.name, "#" + nx.id));
+  acts.append(link("btn line", "All topics", "#"));
+  const box = el("div", "wrap play", el("div", "where", el("span", "", round.label)), bar(), h,
+    el("p", "sum", s === n ? "A perfect round." : s >= n * .75 ? "Strong result. Check the ones you missed below." : "Read the explanations below, then try the missed questions again."), acts);
+  if (missed.length) box.append(el("section", "miss", el("h2", "", "What to review"), el("ol", "", ...missed.map(q => el("li", "", el("b", "", q.p), el("p", "", el("strong", "", q.o[q.a]), ". " + q.e))))));
+  $("main").replaceChildren(box); scrollTo(0, 0); h.focus({ preventScroll: true });
+}
+const TOPIC_AT = Object.fromEntries(TOPICS.map((t, i) => [t.id, i]));
+const mixed = () => start("mixed", shuffle(TOPICS.flatMap(t => t.qs)).slice(0, 10), "Mixed questions");
+function go(){
+  const k = location.hash.slice(1);
+  if (k in TOPIC_AT) { const t = TOPICS[TOPIC_AT[k]]; start(t.id, t.qs, t.name); } else if (k === "mixed") mixed(); else { home(); scrollTo(0, 0); }
+}
+addEventListener("hashchange", go);
+addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === (location.hash || "#")) { e.preventDefault(); go(); } });
+addEventListener("keydown", e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const b = document.querySelectorAll(".opts button")[+e.key - 1]; if (b && !b.disabled) b.click(); });
+go();
+</script>
+</body>
+</html>
