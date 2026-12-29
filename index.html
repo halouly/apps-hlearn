@@ -10,7 +10,7 @@
 <meta property="og:description" content="AI-built applications for professionals, by HLearn: an AI readiness assessment, CPIM, CSCP and PMP study trackers, and an invoicer.">
 <meta property="og:url" content="https://apps.hlearn.ca/">
 <meta property="og:type" content="website">
-<link rel="canonical" href="https://apps.hlearn.ca/">
+<link rel="canonical" href="https://www.hlearn.ca/apps">
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/raleway@5/index.css">
@@ -113,6 +113,9 @@ a:hover>.state,a:hover>div>.state{text-decoration:underline;text-underline-offse
   .screen{padding:0 0 0 clamp(2rem,4.5vw,4rem)}}
 @media(max-width:700px){.index{grid-template-columns:minmax(0,1fr)}.index a{padding:.875rem 0}.pair{grid-template-columns:minmax(0,1fr)}
   .top>a img{height:60px}.hero{min-height:0}.pitch{padding-block:2.5rem 3rem}.acts .btn{width:100%}.foot nav{margin:0}.panel,.read{border-radius:20px}}
+/* when shown inside another page, such as hlearn.ca: that page already has a logo, menu and footer */
+.framed .top>a,.framed .top nav,.framed .foot{display:none}.framed .langs{margin-inline-start:auto}.framed .top{padding-block:1rem 0}
+.framed .hero{min-height:0}.framed .pitch{padding-block:3rem 5rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -162,7 +165,7 @@ a:hover>.state,a:hover>div>.state{text-decoration:underline;text-underline-offse
    New subdomain?  Change that app's url.
    Not ready yet?  live:false shows "Opening soon" with no link.
    New app?        Copy a block and change it. Apps with img show large,
-                   apps with icon (plan, link, flag, sound, letter) show small.
+                   apps with icon (chart, plan, link, flag, sound, letter) show small.
    ============================================================ */
 const ASSESSMENT = "https://journey.hlearn.ca/";
 const PAGES = "https://halouly.github.io/";
@@ -187,6 +190,12 @@ const APPS = [
     desc:{en:"Learn the letters, their forms, sounds and vowels, and unlock words as you go.",
           fr:"Apprenez les lettres, leurs formes, leurs sons et les voyelles, et débloquez des mots en avançant.",
           ar:"تعلّم الحروف وأشكالها وأصواتها والحركات، وافتح كلمات جديدة كلما تقدمت."} },
+
+  { group:"education", icon:"chart", live:true, url:"https://apps.hlearn.ca/quiz/",
+    name:{en:"Data Analytics Quiz", fr:"Quiz d’analyse de données", ar:"اختبار تحليل البيانات"},
+    desc:{en:"128 statistics and probability questions, every answer explained.",
+          fr:"128 questions de statistique et de probabilité, chaque réponse expliquée. En anglais.",
+          ar:"128 سؤالًا في الإحصاء والاحتمالات مع شرح كل إجابة. باللغة الإنجليزية."} },
 
   /* Set live:true on each when ready. */
   { group:"education", icon:"plan", live:false, url:PAGES+"HLearn-CPIM9-Tracker/",
@@ -224,7 +233,7 @@ const T = {
   jExam:{en:"Education", fr:"Éducation", ar:"التعليم"},
   jQuran:{en:"Quran & Arabic", fr:"Coran et arabe", ar:"القرآن والعربية"},
   c1:{en:"Invoices and client records", fr:"Factures et dossiers clients", ar:"الفواتير وسجلات العملاء"},
-  c2:{en:"AI assessment and exam study trackers", fr:"Évaluation IA et suivi d’étude", ar:"تقييم الذكاء الاصطناعي ومتابعة الدراسة"},
+  c2:{en:"AI assessment, quiz and study trackers", fr:"Évaluation IA, quiz et suivi d’étude", ar:"تقييم الذكاء الاصطناعي واختبار ومتابعة الدراسة"},
   c3:{en:"Quran readers, audio and the alphabet", fr:"Lecture, écoute et alphabet", ar:"القراءة والاستماع والحروف"},
   workP:{en:"Tools that take care of everyday business admin.", fr:"Des outils pour la gestion administrative au quotidien.", ar:"أدوات لتسهيل الأعمال الإدارية اليومية."},
   aiT:{en:"How AI-\u2060ready are you?", fr:"Êtes-vous prêt pour l’IA\u00a0?", ar:"ما مدى جاهزيتك للذكاء الاصطناعي؟"},
@@ -241,6 +250,7 @@ const T = {
   privacy:{en:"Privacy", fr:"Confidentialité", ar:"الخصوصية"},
 };
 const ICON = {
+  chart:'<path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/>',
   plan:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4M9 15l2 2 4-4"/>',
   link:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.3 7.1l7.4 3.8M15.7 13.1l-7.4 3.8"/>',
   flag:'<path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/>',
@@ -289,6 +299,18 @@ document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click"
   try { localStorage.setItem("lang", b.dataset.lang); } catch {}
   try { const u = new URL(location); u.searchParams.set("lang", b.dataset.lang); history.replaceState(null, "", u); } catch {}
 }));
+/* Shown inside another page: report our height, open links outside the frame, ask that page to scroll. */
+if (self !== top) {
+  document.documentElement.classList.add("framed");
+  const tell = m => parent.postMessage({ hlearnApps: m }, "*");
+  new ResizeObserver(() => tell({ height: Math.ceil(document.body.getBoundingClientRect().height) })).observe(document.body);
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]"); if (!a) return;
+    const h = a.getAttribute("href");
+    if (h[0] === "#") { e.preventDefault(); tell({ scroll: Math.round($(h.slice(1)).getBoundingClientRect().top + scrollY) }); $(h.slice(1)).scrollIntoView(); }
+    else { a.target = a.hostname.replace("www.", "") === "hlearn.ca" ? "_top" : "_blank"; a.rel = "noopener"; }
+  });
+}
 render(firstLang());
 </script>
 </body>
