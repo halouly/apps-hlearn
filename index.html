@@ -67,7 +67,7 @@ h1{font-size:clamp(2.75rem,6.1vw,5.375rem);line-height:1.04;max-width:12em}
 .intro p{font-size:1.1875rem;color:var(--soft)}
 
 .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);border-radius:28px;overflow:hidden;background:#eceffe}
-.panel>div:not(.screen,.phone){align-self:center;padding:clamp(2rem,4.5vw,4.25rem);position:relative}
+.panel>div:not(.screen,.phone,.duo){align-self:center;padding:clamp(2rem,4.5vw,4.25rem);position:relative}
 .panel h3{font-size:clamp(1.875rem,3vw,2.75rem)}
 .panel p{margin:1.125rem 0 2rem;font-size:1.125rem}
 .panel small{display:block;margin-top:1.125rem;font-size:.9375rem;color:var(--soft)}
@@ -79,6 +79,11 @@ h1{font-size:clamp(2.75rem,6.1vw,5.375rem);line-height:1.04;max-width:12em}
 .phone img{width:min(100%,21rem);margin-inline:auto;border-radius:34px 34px 0 0;border:9px solid #05011a;border-bottom:0;box-shadow:0 0 0 1px #ffffff40,0 30px 70px #0008}
 .acts .more{color:#fff}
 
+.panel.ankaa{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);margin-top:clamp(2rem,4vw,3.25rem);background:radial-gradient(circle at 72% 0,#2a3f86,#101c40 62%);color:#fff}
+.ankaa p{color:#d3daee}.ankaa small{color:#d3daee}.ankaa .btn{background:#f5c659;color:#101c40}.ankaa .btn:hover{background:#ffdf95}
+.ankaa :focus-visible{outline-color:#f5c659}
+.duo{align-self:end;padding:clamp(1.5rem,3vw,2.5rem) clamp(1rem,2.5vw,2.25rem) 0 0;max-height:36rem;overflow:hidden}
+.duo img{width:100%}
 .minis{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 3rem;margin-top:clamp(2rem,4vw,3.25rem)}
 .mini{display:flex;gap:1.25rem;height:100%;padding:1.75rem 0;border-top:1px solid var(--line);text-decoration:none}
 .mini i{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(145deg,#1c2f9c,var(--night) 75%);color:var(--turq);box-shadow:inset 0 1px 0 #ffffff40}
@@ -109,7 +114,7 @@ a:hover>.state,a:hover>div>.state{text-decoration:underline;text-underline-offse
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.3em}
 
 @media(max-width:1000px){.top nav{display:none}.langs{margin-inline-start:auto}
-  .art{opacity:.4}.intro,.panel,.panel.dark{grid-template-columns:minmax(0,1fr)}.minis{--n:1!important}.phone{max-height:26rem}
+  .art{opacity:.4}.intro,.panel,.panel.dark,.panel.ankaa{grid-template-columns:minmax(0,1fr)}.minis{--n:1!important}.phone{max-height:26rem}.duo{padding:0 1rem;max-height:26rem}
   .screen{padding:0 0 0 clamp(2rem,4.5vw,4rem)}}
 @media(max-width:700px){.index{grid-template-columns:minmax(0,1fr)}.index a{padding:.875rem 0}.pair{grid-template-columns:minmax(0,1fr)}
   .top>a img{height:60px}.hero{min-height:0}.pitch{padding-block:2.5rem 3rem}.acts .btn{width:100%}.foot nav{margin:0}.panel,.read{border-radius:20px}}
@@ -219,12 +224,21 @@ const APPS = [
     desc:{en:"Create invoices, see what’s paid and what’s overdue, and keep client records. Everything stays in your own browser.",
           fr:"Créez vos factures, voyez ce qui est payé ou en retard et gérez vos clients. Tout reste dans votre navigateur.",
           ar:"أنشئ فواتيرك، واعرف المدفوع منها والمتأخر، واحتفظ بسجلات عملائك. كل شيء يبقى في متصفحك."} },
+
+  /* An app from a partner company: shown last in its category, in its own colours, with a credit line. */
+  { group:"education", partner:true, img:"images/ankaa.webp", live:true, url:"https://play.google.com/store/apps/details?id=com.ankaapartners.academy",
+    name:{en:"Ankaa Academy", fr:"Ankaa Academy", ar:"Ankaa Academy"},
+    desc:{en:"More than 50 professional courses in ESG, supply chain, ISO standards, climate and AI, in English and French. Each one follows a realistic company case and ends with a certificate when you pass.",
+          fr:"Plus de 50 formations professionnelles en ESG, chaîne d’approvisionnement, normes ISO, climat et IA, en français et en anglais. Chacune suit un cas d’entreprise réaliste, avec un certificat en cas de réussite.",
+          ar:"أكثر من 50 دورة مهنية في الاستدامة وسلاسل الإمداد ومعايير ISO والمناخ والذكاء الاصطناعي، بالإنجليزية والفرنسية. تعتمد كل دورة على حالة شركة واقعية، مع شهادة عند النجاح."},
+    credit:{en:"By Ankaa Partners, a startup co-founded by Dr. Hala El Ouarrak.", fr:"Par Ankaa Partners, une jeune entreprise cofondée par Dr. Hala El Ouarrak.", ar:"من Ankaa Partners، وهي شركة ناشئة شاركت في تأسيسها د. Hala El Ouarrak."} },
 ];
 
 /* Page wording */
 const T = {
+  store:{en:"Get it on Google Play", fr:"Obtenir sur Google Play", ar:"حمّله من Google Play"},
   title:{en:"AI-\u2060built applications for professionals", fr:"Des applications créées avec l’IA pour les professionnels", ar:"تطبيقات للمهنيين مبنية بأدوات الذكاء الاصطناعي"},
-  sub:{en:"Practical tools for running your business, earning your certification and measuring your AI skills. All built by HLearn with AI tools.", fr:"Des outils pratiques pour gérer votre entreprise, obtenir votre certification et évaluer vos compétences en IA. Tous créés par HLearn avec des outils d’IA.", ar:"أدوات عملية لإدارة أعمالك والحصول على شهادتك المهنية وقياس مهاراتك في الذكاء الاصطناعي. بنتها HLearn باستخدام أدوات الذكاء الاصطناعي."},
+  sub:{en:"Practical tools for running your business, earning your certification and measuring your AI skills. Built by HLearn with AI tools.", fr:"Des outils pratiques pour gérer votre entreprise, obtenir votre certification et évaluer vos compétences en IA. Créés par HLearn avec des outils d’IA.", ar:"أدوات عملية لإدارة أعمالك والحصول على شهادتك المهنية وقياس مهاراتك في الذكاء الاصطناعي. بنتها HLearn باستخدام أدوات الذكاء الاصطناعي."},
   browse:{en:"Browse the apps", fr:"Voir les applications", ar:"تصفّح التطبيقات"},
   go:{en:"Take the assessment", fr:"Faire l’évaluation", ar:"ابدأ التقييم"},
   shops:{en:"Workshops", fr:"Ateliers", ar:"ورش العمل"},
@@ -269,6 +283,10 @@ function panel(a){
   t.append(el("small", "", T.sample[lang]));
   return el("div", "panel", t, el("div", "screen", shot(a, 1920, 1200)));
 }
+function partner(a){
+  const b = el("a", "btn", T.store[lang]); b.href = a.url;
+  return el("div", "panel ankaa", el("div", "", el("h3", "", a.name[lang]), el("p", "", a.desc[lang]), b, el("small", "", a.credit[lang])), el("div", "duo", shot(a, 1300, 1180)));
+}
 function read(a){ return box(a, "read", shot(a, 1200, 570), el("div", "", el("h3", "", a.name[lang]), el("p", "", a.desc[lang]), state(a))); }
 function mini(a){
   const i = el("i"); i.setAttribute("aria-hidden", "true");
@@ -282,10 +300,11 @@ function render(l){
   document.querySelectorAll("[data-assess]").forEach(n => n.href = ASSESSMENT);
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   for (const g of ["productivity", "education", "quran"]) {
-    const list = APPS.filter(a => a.group === g), big = list.filter(a => a.img), small = list.filter(a => !a.img), out = $("l-" + g);
+    const all = APPS.filter(a => a.group === g), list = all.filter(a => !a.partner), big = list.filter(a => a.img), small = list.filter(a => !a.img), out = $("l-" + g);
     out.replaceChildren();
     if (big.length) out.append(big.length === 1 ? panel(big[0]) : el("div", "pair", ...big.map(read)));
     if (small.length) { const u = el("ul", "minis", ...small.map(mini)); u.style.setProperty("--n", small.length % 3 ? 2 : 3); out.append(u); }
+    out.append(...all.filter(a => a.partner).map(partner));
   }
 }
 const ok = l => ["en","fr","ar"].includes(l);
